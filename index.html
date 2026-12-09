@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a series R, RC, RL or RLC circuit with interactive frequency response, AC waveforms and DC step plots.">
+  <meta name="theme-color" content="#17141e">
+  <title>Circuit Response Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="page-intro">
+      <div>
+        <h1>Circuit <span>Response Lab</span></h1>
+        <p>See how resistors, capacitors, and inductors shape a signal. Change a component and follow the result from the schematic to the plots.</p>
+      </div>
+      <a class="source-link" href="https://github.com/netcodermike/circuit-response-lab">Project source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <noscript><p class="noscript-note">Enable JavaScript to change the circuit and see its response.</p></noscript>
+
+    <div class="workspace">
+      <aside class="settings" aria-label="Circuit settings">
+        <div class="settings-heading">
+          <h2>Circuit setup</h2>
+          <a class="mobile-plot-link" href="#response-plots">View plots ↓</a>
+        </div>
+        <div class="control select-control">
+          <label for="circuit">Circuit</label>
+          <select id="circuit">
+            <option value="R">R · Resistor</option>
+            <option value="RC">RC · Resistor + capacitor</option>
+            <option value="RL">RL · Resistor + inductor</option>
+            <option value="RLC" selected>RLC · Resistor + inductor + capacitor</option>
+          </select>
+        </div>
+        <div class="control select-control">
+          <label for="measure">Measure output across</label>
+          <select id="measure">
+            <option value="R" selected>Resistor</option>
+            <option value="L">Inductor</option>
+            <option value="C">Capacitor</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Components</legend>
+          <div class="control range-control">
+            <div><label for="r-slider">Resistance</label><output id="r-value" for="r-slider">10 Ω</output></div>
+            <input id="r-slider" type="range" min="0" max="5" step="0.01" value="1">
+          </div>
+          <div class="control range-control">
+            <div><label for="l-slider">Inductance</label><output id="l-value" for="l-slider">100 mH</output></div>
+            <input id="l-slider" type="range" min="-1" max="4" step="0.01" value="2">
+          </div>
+          <div class="control range-control">
+            <div><label for="c-slider">Capacitance</label><output id="c-value" for="c-slider">10 µF</output></div>
+            <input id="c-slider" type="range" min="-2" max="4" step="0.01" value="1">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Input signal</legend>
+          <div class="control range-control">
+            <div><label for="source-slider">Source amplitude</label><output id="source-value" for="source-slider">5 V</output></div>
+            <input id="source-slider" type="range" min="0.5" max="24" step="0.1" value="5">
+          </div>
+          <div class="control range-control">
+            <div><label for="frequency-slider">Frequency</label><output id="frequency-value" for="frequency-slider">159.15 Hz</output></div>
+            <input id="frequency-slider" type="range" min="-1" max="6" step="0.001" value="2.202">
+          </div>
+          <div class="command-row">
+            <button type="button" id="match-frequency">Tune to resonance</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </fieldset>
+
+        <section class="measurements" aria-label="Calculated values">
+          <h3>Calculated values</h3>
+          <dl id="metrics"></dl>
+        </section>
+      </aside>
+
+      <section class="experiment" aria-label="Circuit diagrams and response plots">
+        <figure class="schematic-panel">
+          <figcaption>
+            <h2>Series circuit</h2>
+            <p id="circuit-note">Measure the output across the selected component.</p>
+          </figcaption>
+          <canvas id="schematic" width="720" height="160" role="img" aria-label="Series circuit schematic"></canvas>
+        </figure>
+
+        <section class="plots" id="response-plots" tabindex="-1" aria-label="Circuit response">
+          <div class="plots-header">
+            <h2>Response</h2>
+            <div class="mode-switch" role="group" aria-label="Response mode">
+              <button type="button" data-mode="sweep" aria-pressed="true">AC sweep</button>
+              <button type="button" data-mode="waveform" aria-pressed="false">AC waveform</button>
+              <button type="button" data-mode="step" aria-pressed="false">DC step</button>
+            </div>
+          </div>
+          <figure class="plot">
+            <figcaption>
+              <h3 id="primary-title">Gain</h3>
+              <div id="primary-key" class="plot-key"></div>
+            </figcaption>
+            <canvas id="chart-primary" width="720" height="300" tabindex="0" role="img" aria-labelledby="primary-title" aria-describedby="probe-help"></canvas>
+          </figure>
+          <figure class="plot">
+            <figcaption>
+              <h3 id="secondary-title">Phase</h3>
+              <div id="secondary-key" class="plot-key"></div>
+            </figcaption>
+            <canvas id="chart-secondary" width="720" height="235" tabindex="0" role="img" aria-labelledby="secondary-title" aria-describedby="probe-help"></canvas>
+          </figure>
+          <div class="probe">
+            <p id="probe-help">Move over either plot or use its arrow keys to inspect a point.</p>
+            <p id="chart-reading" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

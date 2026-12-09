@@ -1,0 +1,32 @@
+# Circuit Response Lab
+
+Explore how resistance, capacitance, and inductance shape a signal in an ideal series circuit. The schematic highlights the component whose voltage is plotted as the output. Start with an RLC circuit across the resistor for a visible resonance peak. [Play Now!](https://surfingcoder.com/apps/circuit-response-lab/)
+
+![Series RLC circuit with gain and phase plots and adjustable components](docs/demo.webp)
+
+## Explore
+
+- **AC sweep** shows voltage gain and phase across frequency. **Tune to resonance** sets the source to the series-current resonance. RC and RL circuits offer **Tune to corner** instead.
+- **AC waveform** shows three cycles of source voltage, output voltage, and loop current at the selected frequency. The source slider sets its peak voltage.
+- **DC step** switches the source from zero to the specified voltage at time zero. Explore capacitor charging, inductor current rise, and underdamped, critically damped, or overdamped RLC response.
+- Hover, tap, or use the arrow keys on either plot to inspect values at that frequency or time. The resistance, inductance, capacitance, and frequency sliders use logarithmic scales.
+
+The model assumes ideal components, an ideal source, and zero initial energy in DC step mode. In a series RLC circuit, the resonance marker identifies the frequency where loop current peaks. The voltage across the capacitor or inductor can peak at a different frequency or have no distinct peak. The high-Q step view shows the first several oscillations. [AC series circuits](https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac) · [AC resonance](https://openstax.org/books/university-physics-volume-2/pages/15-5-resonance-in-an-ac-circuit) · [RLC transients](https://openstax.org/books/university-physics-volume-2/pages/14-6-rlc-series-circuits)
+
+## Run locally
+
+Serve this folder over HTTP and open it in a current browser. The app uses JavaScript modules and Canvas with no package dependencies.
+
+```sh
+python -m http.server 8080
+```
+
+Open [localhost:8080](http://localhost:8080/).
+
+## Verify
+
+```sh
+node --check app.mjs
+node --check plots.mjs
+node --test model.test.mjs
+```
