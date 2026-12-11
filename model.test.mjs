@@ -129,3 +129,17 @@ test('invalid components, outputs, frequency, and time fail clearly', () => {
   }
   for (const time of [-1, Infinity, NaN]) assert.throws(() => dcResponse(circuit, time), RangeError);
 });
+
+test('series RLC half-power points bracket resonance and give the analytic bandwidth', () => {
+  for (const R of [1, 10, 100_000]) {
+    const circuit = make('RLC', 'C', { R, L: .1, C: 1e-5 });
+    const {resonance, halfPower: band}=characteristics(circuit);
+    const peak=acResponse(circuit,resonance).current;
+    assert.ok(band.lower < resonance && resonance < band.upper);
+    near((band.upper-band.lower) / band.bandwidth, 1, 1e-12);
+    near(band.bandwidth,R/(2*Math.PI*circuit.L),1e-9);
+    near(acResponse(circuit,band.lower).current / peak,Math.SQRT1_2,1e-12);
+    near(acResponse(circuit,band.upper).current / peak,Math.SQRT1_2,1e-12);
+  }
+  assert.equal(characteristics(make('RC','C')).halfPower,null);
+});

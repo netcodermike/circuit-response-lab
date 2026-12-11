@@ -6,7 +6,7 @@ Explore how resistance, capacitance, and inductance shape a signal in an ideal s
 
 ## Explore
 
-- **AC sweep** shows voltage gain and phase across frequency. **Tune to resonance** sets the source to the series-current resonance. RC and RL circuits offer **Tune to corner** instead.
+- **AC sweep** shows voltage gain and phase across frequency. **Tune to resonance** sets the source to the series-current resonance. RC and RL circuits offer **Tune to corner** instead. Turn on the RLC half-power markers to see the frequencies where resistive power is half its resonant maximum and the bandwidth between them.
 - **AC waveform** shows three cycles of source voltage, output voltage, and loop current at the selected frequency. The source slider sets its peak voltage.
 - **DC step** switches the source from zero to the specified voltage at time zero. Explore capacitor charging, inductor current rise, and underdamped, critically damped, or overdamped RLC response.
 - Hover, tap, or use the arrow keys on either plot to inspect values at that frequency or time. The resistance, inductance, capacitance, and frequency sliders use logarithmic scales.
