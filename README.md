@@ -30,3 +30,11 @@ node --check app.mjs
 node --check plots.mjs
 node --test model.test.mjs
 ```
+
+## Circuit experiments
+
+Vary resistance at fixed capacitance and inductance to compare bandwidth and resonance.
+
+Use **Save reading** below the workspace to record up to six results per tab. Name each run, filter unchanged rows or move the last column to the front as a new baseline. Deltas use rounded display values with matching units. Download the full table as an offline HTML report before leaving the page. The report contains your saved text and numbers, so check the contents before sharing. Reloading clears the in-memory notebook.
+
+![Comparison of two readings](docs/notebook.webp)
